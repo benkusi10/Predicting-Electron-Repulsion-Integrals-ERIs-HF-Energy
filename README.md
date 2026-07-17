@@ -1,11 +1,11 @@
-Predicting Electron Repulsion Integrals with PCA + Neural Networks
+**Predicting Electron Repulsion Integrals with PCA + Neural Networks**
 
 A machine learning pipeline that learns to approximate two-electron quantum chemistry calculations (ERIs) from molecular orbital descriptors — trained on methane and ethane, evaluated on unseen propane.
 
 Built as part of an MSc internship project in computational chemistry.
 
 
-What this project does
+**What this project does**
 
 Electron Repulsion Integrals (ERIs) are a bottleneck in quantum chemistry: the number of integrals scales as O(N⁴) with basis set size. This project asks whether a neural network can learn a fast approximation from structural descriptors, bypassing expensive numerical integration.
 
@@ -14,7 +14,7 @@ Test data: C₃H₈ (propane, unseen molecule) — 140,185 ERI records
 Target: eri_value — the two-electron repulsion integral (μν|λσ)
 
 
-Results
+**Results**
 
 MetricValueMAE0.0126 HartreeRMSE0.0254 HartreeR²0.384 (cross-molecule)PCA components19 (from 29 features, retaining 95.1% variance)
 
@@ -46,7 +46,7 @@ pythonfrom eri_nn_pipeline import predict_new
 predictions = predict_new(new_dataframe)
 
 
-Repository contents
+**Repository contents**
 
 FileDescriptioneri_nn_pipeline.pyFull end-to-end pipeline — preprocessing, PCA, model, training, evaluation, save/loadERI_Neural_Network_Report.docxMSc internship project report (10 sections, with figures)pipeline.pklSerialised scaler + PCA + encoders (generated on first run)eri_model.ptTrained PyTorch model weights (generated on first run)
 <img width="920" height="539" alt="Capture" src="https://github.com/user-attachments/assets/d037d594-2d0a-4af9-baec-47eb543cbe40" />
@@ -68,7 +68,7 @@ predictions = predict_new(df)
 
 
 
-Model architecture
+**Model architecture**
 
 Input (19 PCA components)
   → Linear(128) + BatchNorm + ReLU + Dropout(0.2)
@@ -80,7 +80,7 @@ Trained with Adam (lr=1e-3, weight decay=1e-5) and ReduceLROnPlateau scheduling 
 
 <img width="952" height="280" alt="Capture" src="https://github.com/user-attachments/assets/14c959c8-420e-4194-b048-cdcc606788d2" />
 
-Tech stack
+**Tech stack**
 
 
 Python 3.10+
@@ -92,7 +92,7 @@ PySCF — source of ERI ground-truth calculations (not included)
 
 
 
-Future directions
+**Future directions**
 
 
 Parse atomic coordinate columns (x, y, z) currently dropped as strings
